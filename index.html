@@ -15,7 +15,7 @@
 <main>
   <aside id="panel">
     <div class="tools">
-      <input id="search" type="search" placeholder="Chercher un lieu, un quartier, une anecdote…">
+      <input id="search" type="search" placeholder="Chercher un lieu, un quartier…">
       <div class="label">Thème</div>
       <div id="themes" class="chips"></div>
       <div class="label">Type de lieu</div>
@@ -34,14 +34,17 @@
   <div id="map"></div>
   <section id="detail" hidden>
     <button id="close" aria-label="Fermer">×</button>
-    <div id="d-cat"></div>
-    <h2 id="d-nom"></h2>
-    <p class="meta" id="d-meta"></p>
-    <div class="anec"><b>💡 Le saviez-vous ?</b><p id="d-anec"></p></div>
-    <p><b>🎟️ Accès :</b> <span id="d-acces"></span></p>
-    <p id="d-tip"></p>
-    <div class="defi"><b>📸 Défi photo :</b> <span id="d-defi"></span></div>
+    <div class="d-top">
+      <div id="d-img" class="thumb"></div>
+      <div class="d-txt">
+        <div id="d-cat"></div>
+        <h2 id="d-nom"></h2>
+        <p class="meta" id="d-meta"></p>
+        <p class="acces" id="d-acces"></p>
+      </div>
+    </div>
     <div class="actions">
+      <a id="d-more" class="primary">En savoir plus →</a>
       <button id="d-done"></button>
       <a id="d-gmaps" target="_blank" rel="noopener">Itinéraire ↗</a>
     </div>
@@ -49,6 +52,10 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
+<script src="fiches1.js"></script>
+<script src="fiches2.js"></script>
+<script src="fiches3.js"></script>
+<script src="fiches4.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
