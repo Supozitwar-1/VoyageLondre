@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Londres — Nos 91 lieux à explorer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🇬🇧 Londres <small>91 lieux à explorer</small></h1>
+  <div class="stats"><span id="stat-count"></span> · <span id="stat-done"></span></div>
+</header>
+<main>
+  <aside id="panel">
+    <div class="tools">
+      <input id="search" type="search" placeholder="Chercher un lieu, un quartier, une anecdote…">
+      <div class="label">Thème</div>
+      <div id="themes" class="chips"></div>
+      <div class="label">Type de lieu</div>
+      <div id="types" class="chips small"></div>
+      <div class="row">
+        <select id="prix"><option value="">Tous les prix</option><option value="free">Gratuit</option><option value="mixed">Extérieur gratuit</option><option value="paid">Payant</option></select>
+        <select id="quartier"><option value="">Tous les quartiers</option></select>
+      </div>
+      <div class="row">
+        <select id="statut"><option value="">Tous les lieux</option><option value="todo">À faire</option><option value="done">Déjà faits</option></select>
+        <button id="reset">Réinitialiser</button>
+      </div>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+  <div id="map"></div>
+  <section id="detail" hidden>
+    <button id="close" aria-label="Fermer">×</button>
+    <div id="d-cat"></div>
+    <h2 id="d-nom"></h2>
+    <p class="meta" id="d-meta"></p>
+    <div class="anec"><b>💡 Le saviez-vous ?</b><p id="d-anec"></p></div>
+    <p><b>🎟️ Accès :</b> <span id="d-acces"></span></p>
+    <p id="d-tip"></p>
+    <div class="defi"><b>📸 Défi photo :</b> <span id="d-defi"></span></div>
+    <div class="actions">
+      <button id="d-done"></button>
+      <a id="d-gmaps" target="_blank" rel="noopener">Itinéraire ↗</a>
+    </div>
+  </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
