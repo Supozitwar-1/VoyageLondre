@@ -33,14 +33,14 @@
   });
 
   // Petite image : Wikipédia (mise en cache dans le navigateur)
-  async function thumb(l){
+  async function thumb(l, forced){
     const k = "thumb4:" + l.num;
     const c = localStorage.getItem(k);
     if (c !== null) return c;
     try {
       const base = "https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=400&format=json&origin=*&redirects=1";
       const get = async url => { const j = await (await fetch(url)).json(); const p = j.query && Object.values(j.query.pages)[0]; return p && p.thumbnail ? p.thumbnail.source : ""; };
-      let u = WIKI[l.num] ? await get(base + "&titles=" + encodeURIComponent(WIKI[l.num])) : "";
+      const title = forced || WIKI[l.num]; let u = title ? await get(base + "&titles=" + encodeURIComponent(title)) : "";
       if (!u) u = await get(base + "&generator=search&gsrlimit=1&gsrsearch=" + encodeURIComponent(l.nom.replace(/,.*$/, "") + " London"));
       localStorage.setItem(k, u);
       return u;
@@ -84,7 +84,7 @@
     $("#stat-done").textContent = `✔ ${done.size} / ${LIEUX.length} faits`;
   }
 
-  function refreshIcon(id){ markers.get(id).setIcon(iconFor(LIEUX[id])); }
+  function refreshIcon(id){ if (markers.has(id)) markers.get(id).setIcon(iconFor(LIEUX[id])); }
 
   function select(id, fly){
     const prev = current; current = id;
@@ -96,7 +96,7 @@
     $("#d-meta").textContent = `${l.quartier} · ${l.type}`;
     $("#d-acces").textContent = "🎟️ " + l.acces;
     $("#d-gmaps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.nom + ", " + l.adresse + ", London, UK");
-    const more = $("#d-more");
+    const more = $("#d-more"); $("#d-done").hidden = false;
     more.href = "lieu.html?n=" + l.num; more.hidden = false;
     const box = $("#d-img");
     box.style.background = t.color; box.innerHTML = `<span>${l.num}</span>`;
@@ -104,6 +104,25 @@
     updateDoneBtn();
     $("#detail").hidden = false;
     if (fly) map.flyTo([l.lat, l.lng], 15, { duration: .6 });
+    render();
+  }
+  // Hôtel : repère permanent
+  const H = window.HOTEL;
+  const hotelMarker = L.marker([H.lat, H.lng], { zIndexOffset: 2000, title: "Notre hôtel : " + H.nom,
+    icon: L.divIcon({ className: "", iconSize: [44, 44], iconAnchor: [22, 22], html: `<div class="hotelpin">🏨<small>Hôtel</small></div>` }) }).addTo(map);
+  hotelMarker.on("click", () => selectHotel(false));
+  function selectHotel(fly){
+    const prev = current; current = "H"; refreshIcon(prev);
+    $("#d-cat").textContent = "Notre hôtel"; $("#d-cat").style.color = "#1f2a44";
+    $("#d-nom").textContent = H.nom;
+    $("#d-meta").textContent = H.adresse;
+    $("#d-acces").textContent = "🛎️ Arrivée dès 14h · départ avant 11h";
+    $("#d-gmaps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(H.nom + ", " + H.adresse + ", UK");
+    $("#d-more").href = "hotel.html"; $("#d-more").hidden = false; $("#d-done").hidden = true;
+    const box = $("#d-img"); box.style.background = "#1f2a44"; box.innerHTML = "<span>🏨</span>";
+    thumb({ num: "hotel", nom: H.nom }, H.wiki).then(u => { if (u && current === "H") box.innerHTML = `<img src="${u}" alt="${esc(H.nom)}" onerror="this.remove()"><span>🏨</span>`; });
+    $("#detail").hidden = false;
+    if (fly) map.flyTo([H.lat, H.lng], 16, { duration: .6 });
     render();
   }
   function updateDoneBtn(){
@@ -143,6 +162,8 @@
   render();
   map.fitBounds(L.latLngBounds(LIEUX.filter(l => l.lat < 51.57 && l.lng > -0.25 && l.lng < 0.02).map(l => [l.lat, l.lng])).pad(0.05));
   // Retour depuis une fiche : ?lieu=1 ouvre directement le lieu
-  const wanted = parseInt(new URLSearchParams(location.search).get("lieu"), 10);
-  if (wanted >= 1 && wanted <= LIEUX.length) select(wanted - 1, true);
+  const qp = new URLSearchParams(location.search).get("lieu");
+  const wanted = parseInt(qp, 10);
+  if (qp === "hotel") selectHotel(true);
+  else if (wanted >= 1 && wanted <= LIEUX.length) select(wanted - 1, true);
 })();
