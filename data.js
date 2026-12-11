@@ -119,5 +119,5 @@ window.RAW = [
 ["The Monument","Fish Street Hill","City","Points de vue et expériences originales","P","Colonne de 61 m commémorant le Grand Incendie de 1666 : sa hauteur est égale à la distance qui la sépare de la boulangerie où il a commencé.","Extérieur gratuit ; ascension payante","Une spirale d'escaliers",51.5101,-0.0860,"X","311 marches en colimaçon : très bon endroit pour une photo en spirale."]
 ];
 
-// NOTRE H�TEL � point permanent sur la carte (jamais masqu� par les filtres)
-window.HOTEL = { nom: "Avonmore Hotel", adresse: "57 Cartwright Gardens, London WC1H 9EL", quartier: "Bloomsbury", lat: 51.5277, lng: -0.1287, wiki: "Cartwright Gardens" };
+// NOTRE H�TEL � point permanent sur la carte (jamais masqu� par les filtres)
+window.HOTEL = { nom: "Avonmore Hotel", adresse: "57 Cartwright Gardens, London WC1H 9EL", quartier: "Bloomsbury", lat: 51.52612, lng: -0.12654, wiki: "Cartwright Gardens" };

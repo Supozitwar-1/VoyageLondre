@@ -109,7 +109,7 @@
   // Hôtel : repère permanent
   const H = window.HOTEL;
   const hotelMarker = L.marker([H.lat, H.lng], { zIndexOffset: 2000, title: "Notre hôtel : " + H.nom,
-    icon: L.divIcon({ className: "", iconSize: [44, 44], iconAnchor: [22, 22], html: `<div class="hotelpin">🏨<small>Hôtel</small></div>` }) }).addTo(map);
+    icon: L.divIcon({ className: "", iconSize: [40, 52], iconAnchor: [20, 50], html: `<div class="hpin"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></i></div><span class="hlabel">Hôtel</span>` }) }).addTo(map);
   hotelMarker.on("click", () => selectHotel(false));
   function selectHotel(fly){
     const prev = current; current = "H"; refreshIcon(prev);
@@ -119,8 +119,8 @@
     $("#d-acces").textContent = "🛎️ Arrivée dès 14h · départ avant 11h";
     $("#d-gmaps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(H.nom + ", " + H.adresse + ", UK");
     $("#d-more").href = "hotel.html"; $("#d-more").hidden = false; $("#d-done").hidden = true;
-    const box = $("#d-img"); box.style.background = "#1f2a44"; box.innerHTML = "<span>🏨</span>";
-    thumb({ num: "hotel", nom: H.nom }, H.wiki).then(u => { if (u && current === "H") box.innerHTML = `<img src="${u}" alt="${esc(H.nom)}" onerror="this.remove()"><span>🏨</span>`; });
+    const box = $("#d-img"); box.style.background = "#1f2a44"; box.innerHTML = "<span>Hôtel</span>";
+    thumb({ num: "hotel", nom: H.nom }, H.wiki).then(u => { if (u && current === "H") box.innerHTML = `<img src="${u}" alt="${esc(H.nom)}" onerror="this.remove()"><span>Hôtel</span>`; });
     $("#detail").hidden = false;
     if (fly) map.flyTo([H.lat, H.lng], 16, { duration: .6 });
     render();
